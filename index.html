@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080c11">
+<title>تقرير الموقع اليومي</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#080c11;--card:#101821;--card2:#16212c;--line:#243242;--tx:#e9f0f6;--mut:#8fa1b3;--am:#f5a524;--ok:#2dd4bf;--bad:#f87171}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--tx);font-family:"Noto Naskh Arabic","Noto Sans Arabic",Tahoma,Arial,sans-serif;font-size:16px}
+body{padding:0 0 calc(90px + env(safe-area-inset-bottom))}
+header.top{position:sticky;top:0;z-index:5;background:rgba(8,12,17,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:calc(10px + env(safe-area-inset-top)) 14px 10px;display:flex;align-items:center;gap:10px}
+header.top h1{font-size:18px;margin:0;flex:1}
+button{font:inherit;color:inherit;border:0;border-radius:12px;padding:11px 16px;background:var(--card2);cursor:pointer}
+button:active{transform:scale(.98)}
+.pri{background:var(--am);color:#1a1200;font-weight:700}
+.ghost{background:transparent;border:1px solid var(--line)}
+.dng{background:transparent;color:var(--bad);border:1px solid #4a2326}
+.wrap{padding:14px;max-width:720px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.rep{display:flex;gap:10px;align-items:center}
+.rep .m{flex:1;min-width:0}
+.rep b{display:block;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rep small{color:var(--mut)}
+.badge{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-weight:700;color:var(--am);min-width:48px;text-align:center}
+.empty{text-align:center;color:var(--mut);padding:40px 10px}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.acts button{flex:1;min-width:140px}
+details.sec{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:12px;overflow:hidden}
+details.sec>summary{list-style:none;padding:14px;font-weight:700;display:flex;align-items:center;gap:8px;cursor:pointer}
+details.sec>summary::-webkit-details-marker{display:none}
+details.sec>summary .ct{margin-inline-start:auto;color:var(--am);font-weight:700}
+details.sec>summary:after{content:"▾";color:var(--mut)}
+details.sec[open]>summary:after{content:"▴"}
+.sb{padding:0 14px 14px}
+label.f{display:block;color:var(--mut);font-size:13px;margin:10px 0 4px}
+input,select,textarea{width:100%;font:inherit;color:var(--tx);background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:11px 12px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--am)}
+textarea{min-height:92px;resize:vertical}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.row input,.row select{min-width:0}
+.row .x{padding:10px 12px;color:var(--bad);background:transparent;border:1px solid #4a2326;flex:none}
+.row .n{width:84px;flex:none;text-align:center}
+.row .u{width:92px;flex:none}
+.row .s{width:104px;flex:none}
+.add{width:100%;background:transparent;border:1px dashed var(--line);color:var(--am)}
+.photos{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.ph{background:var(--card2);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.ph img{display:block;width:100%;height:120px;object-fit:cover}
+.ph .c{padding:6px}
+.ph .c input{padding:8px;font-size:14px}
+.ph button{width:100%;border-radius:0;padding:7px;color:var(--bad);background:#1b141a}
+.sig{background:#fff;border-radius:12px;touch-action:none;width:100%;height:150px;display:block}
+.bar{position:fixed;left:0;right:0;bottom:0;background:rgba(8,12,17,.96);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;gap:10px;z-index:6}
+.bar button{flex:1}
+.view{display:none}.view.on{display:block}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:100px;background:#1d2a38;border:1px solid var(--line);padding:10px 16px;border-radius:12px;z-index:30;max-width:90%}
+.pv img{width:100%;display:block;border-radius:6px;margin-bottom:10px;background:#fff}
+.spin{text-align:center;padding:50px;color:var(--mut)}
+.note{color:var(--mut);font-size:13px;margin:6px 0 0}
+</style>
+</head>
+<body>
+<datalist id="dlTrade"><option value="نجار"><option value="حداد"><option value="بنّاء"><option value="مبيّض"><option value="سبّاك"><option value="كهربائي"><option value="عامل"><option value="فني"><option value="مشرف"><option value="مهندس مقاول"></datalist>
+<datalist id="dlEq"><option value="لودر"><option value="حفار"><option value="خلاطة خرسانة"><option value="مضخة خرسانة"><option value="هزاز خرسانة"><option value="ونش"><option value="قلاب"><option value="رصّاصة / مدحلة"><option value="مولد كهرباء"></datalist>
+<datalist id="dlUnit"><option value="م3"><option value="م2"><option value="م.ط"><option value="طن"><option value="كجم"><option value="عدد"><option value="مقطوعية"></datalist>
+
+<section id="vList" class="view on">
+  <header class="top"><h1>📋 تقرير الموقع اليومي</h1></header>
+  <div class="wrap">
+    <div class="acts">
+      <button class="pri" id="btnNew">+ تقرير جديد</button>
+      <button id="btnCopy">جديد من آخر تقرير</button>
+    </div>
+    <div id="list"></div>
+    <p class="note">التقارير بتتحفظ على الموبايل وشغالة من غير نت. التقرير النهائي بيطلع PDF وتبعته واتساب أو إيميل.</p>
+  </div>
+</section>
+
+<section id="vEdit" class="view">
+  <header class="top"><button class="ghost" id="btnBack">→ رجوع</button><h1 id="edTitle">تقرير</h1></header>
+  <div class="wrap" id="form"></div>
+  <div class="bar"><button class="pri" id="btnPdf">إنشاء PDF</button></div>
+</section>
+
+<section id="vPrev" class="view">
+  <header class="top"><button class="ghost" id="btnPvBack">→ رجوع للتقرير</button><h1>معاينة PDF</h1></header>
+  <div class="wrap pv" id="pv"></div>
+  <div class="bar"><button class="pri" id="btnDl">تحميل PDF</button><button id="btnShare">مشاركة</button></div>
+</section>
+
+<script src="app.js"></script>
+</body>
+</html>
