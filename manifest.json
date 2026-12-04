@@ -1,0 +1,17 @@
+{
+  "name": "تقرير الموقع اليومي",
+  "short_name": "تقرير الموقع",
+  "description": "تقرير الموقع اليومي للمهندس الاستشاري: عمالة ومعدات وأعمال منفذة وصور وملاحظات، ويطلع PDF جاهز.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#080c11",
+  "theme_color": "#080c11",
+  "categories": ["productivity", "business"],
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
